@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="e-Boks (Mockup)" />
+  <title>e-Boks – Mockup (skoleprojekt)</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+
+    <!-- Faux iOS statuslinje -->
+    <div class="statusbar">
+      <span class="statusbar__time">20.07</span>
+      <span class="statusbar__right">
+        <svg class="sb-ic" viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+        <svg class="sb-ic" viewBox="0 0 18 13" width="17" height="12"><path d="M9 2.5c2.6 0 5 1 6.8 2.7l1.4-1.5A11.4 11.4 0 0 0 9 .3 11.4 11.4 0 0 0 .8 3.7l1.4 1.5A9.4 9.4 0 0 1 9 2.5Zm0 4c1.5 0 2.9.6 3.9 1.6l1.4-1.5A7.4 7.4 0 0 0 9 4.3a7.4 7.4 0 0 0-5.3 2.3l1.4 1.5A5.4 5.4 0 0 1 9 6.5Zm0 4c.7 0 1.4.3 1.9.8L9 13l1.9-1.7A3.4 3.4 0 0 0 9 10.5Z"/></svg>
+        <span class="sb-batt"><span class="sb-batt__fill"></span></span>
+      </span>
+    </div>
+
+    <!-- Diskret mockup-mærke i højre hjørne (vises på alle skærme) -->
+    <div class="mockup-badge" role="note" title="Dette er et skole-mockup, ikke den rigtige e-Boks">MOCKUP</div>
+
+    <div class="viewport" id="viewport">
+
+      <!-- ===================== SPLASH ===================== -->
+      <section class="screen screen--splash is-active" data-screen="splash">
+        <div class="splash">
+          <div class="logo logo--xl"><span class="logo__box">e</span><span class="logo__txt">Boks.dk</span></div>
+        </div>
+      </section>
+
+      <!-- ===================== HJEM ===================== -->
+      <section class="screen" data-screen="home">
+        <header class="nav">
+          <span class="nav__side"></span>
+          <h1 class="nav__title">Hjem</h1>
+          <span class="nav__side nav__side--r">
+            <button class="iconbtn" data-noop aria-label="Notifikationer">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M18 16v-5a6 6 0 0 0-4.5-5.8V4.5a1.5 1.5 0 0 0-3 0v.7A6 6 0 0 0 6 11v5l-1.6 1.6c-.3.3-.1.9.4.9h14.4c.5 0 .7-.6.4-.9L18 16Z"/><path fill="currentColor" d="M12 22a2.1 2.1 0 0 0 2-1.5h-4a2.1 2.1 0 0 0 2 1.5Z"/></svg>
+            </button>
+          </span>
+        </header>
+
+        <div class="scroll">
+          <div class="sec__head">
+            <h2 class="sec__title">Din seneste post</h2>
+            <button class="link" data-tab="mail">Vis alle</button>
+          </div>
+          <ul class="minilist" id="homeMail"></ul>
+
+          <div class="sec__head">
+            <h2 class="sec__title">Din e-Wallet</h2>
+            <button class="link link--ic" data-action="scan">
+              <svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M3 3h7v7H3V3Zm2 2v3h3V5H5Zm9-2h7v7h-7V3Zm2 2v3h3V5h-3ZM3 14h7v7H3v-7Zm2 2v3h3v-3H5Zm11-2h2v2h-2v-2Zm3 0h2v2h-2v-2Zm-3 3h2v2h-2v-2Zm3 0h2v4h-4v-2h2v-2Z"/></svg>
+              Scan</button>
+          </div>
+          <div class="wallet2">
+            <button class="ewallet ewallet--id" data-action="open-id">
+              <span class="ewallet__logo"><span class="ewallet__box">e</span>Boks</span>
+              <span class="ewallet__name">e-Boks ID</span>
+            </button>
+            <button class="ewallet ewallet--age" data-action="open-age">
+              <span class="ewallet__logo"><span class="ewallet__box">e</span>Boks</span>
+              <span class="ewallet__name">Aldersbevis</span>
+            </button>
+          </div>
+
+          <div class="sec__head"><h2 class="sec__title">Dit Plus</h2></div>
+          <div class="plusrow" data-tab="plus"><span>Øvrige services</span><span class="chev">›</span></div>
+          <div class="anbefcard" data-tab="plus">
+            <span class="roundlogo roundlogo--e">e</span>
+            <div class="anbefcard__t"><strong>e-Boks anbefaler</strong></div>
+          </div>
+
+          <div class="moreblock">
+            <p class="moreblock__title">Der er mere at se</p>
+            <p class="moreblock__sub">Vi tilføjer løbende nye services</p>
+            <button class="btn btn--dark btn--wide" data-tab="plus">Vis e-Boks Plus</button>
+          </div>
+          <div class="scroll__pad"></div>
+        </div>
+      </section>
+
+      <!-- ===================== POST ===================== -->
+      <section class="screen" data-screen="mail">
+        <header class="nav nav--mail">
+          <button class="profpick" data-noop>Tobias Bendix <span class="profpick__chev">▾</span></button>
+          <span class="nav__side nav__side--r">
+            <button class="iconbtn" data-noop aria-label="Ny"><svg viewBox="0 0 24 24" width="21" height="21"><path fill="none" stroke="currentColor" stroke-width="1.7" d="m4 20 4-1 10-10-3-3L5 16l-1 4Zm11-14 3 3"/></svg></button>
+            <button class="iconbtn" data-noop aria-label="Mapper"><svg viewBox="0 0 24 24" width="21" height="21"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></button>
+          </span>
+        </header>
+        <div class="searchbar" data-noop><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5Zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14Z"/></svg><span>Søg</span></div>
+        <div class="scroll scroll--flush">
+          <ul class="msglist" id="fullMail"></ul>
+          <div class="scroll__pad scroll__pad--seg"></div>
+        </div>
+        <div class="segmented"><button class="seg is-active" data-noop>Seneste</button><button class="seg" data-noop>Ulæste</button></div>
+      </section>
+
+      <!-- ===================== BESKED ===================== -->
+      <section class="screen screen--sheet" data-screen="message">
+        <header class="nav">
+          <span class="nav__side"><button class="nav__back" data-tab="mail"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>Post</button></span>
+          <span class="nav__title"></span>
+          <span class="nav__side nav__side--r">
+            <button class="iconbtn" data-noop aria-label="Arkivér"><svg viewBox="0 0 24 24" width="19" height="19"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M4 4h16v3H4zM5 7h14v13H5zM9 11h6"/></svg></button>
+          </span>
+        </header>
+        <div class="scroll" id="messageBody"></div>
+      </section>
+
+      <!-- ===================== AFSENDERE ===================== -->
+      <section class="screen" data-screen="senders">
+        <header class="nav nav--big">
+          <h1 class="nav__big">Afsendere</h1>
+          <button class="pill" data-noop>Tilmeldinger</button>
+        </header>
+        <div class="searchbar" data-noop><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5Zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14Z"/></svg><span>Søg</span></div>
+        <div class="scroll">
+          <p class="lead">Slip for de fysiske breve og tilmeld alle, du vil modtage digital post fra</p>
+          <div class="promo promo--red" data-noop><span class="promo__big">Private virksomheder</span></div>
+          <div class="promorow" data-noop><div><strong>Private virksomheder</strong><span>Tilmeld her</span></div><span class="chev">›</span></div>
+          <h2 class="sec__title sec__title--pad">Alle kategorier</h2>
+          <ul class="catlist" id="catList"></ul>
+          <div class="scroll__pad"></div>
+        </div>
+      </section>
+
+      <!-- ===================== PLUS ===================== -->
+      <section class="screen" data-screen="plus">
+        <header class="nav nav--big">
+          <h1 class="nav__big">Plus</h1>
+          <button class="pill" data-noop>Tilføjet</button>
+        </header>
+        <div class="searchbar" data-noop><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5Zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14Z"/></svg><span>Søg</span></div>
+        <div class="scroll">
+          <p class="lead">Med e-Boks Plus kan du nemt betjene dig selv med services, som kan lette din hverdag</p>
+          <div id="plusCards"></div>
+          <div class="scroll__pad"></div>
+        </div>
+      </section>
+
+      <!-- ===================== PROFIL ===================== -->
+      <section class="screen" data-screen="profile">
+        <header class="nav">
+          <span class="nav__side"></span>
+          <h1 class="nav__title">Tobias Bendix</h1>
+          <span class="nav__side nav__side--r"><button class="pill" data-action="logout">Log af</button></span>
+        </header>
+        <div class="scroll">
+          <h2 class="grouphead">Profiler</h2>
+          <div class="profblock">
+            <div class="profblock__head"><div><div class="profblock__title">Post fra private virksomheder</div><div class="profblock__sub">Dine profiloplysninger</div></div></div>
+            <ul class="rowlist rowlist--flat">
+              <li class="row" data-noop><span>Navn, e-mail, mobilnummer</span><span class="chev">›</span></li>
+              <li class="row" data-noop><span>Notifikationer</span><span class="chev">›</span></li>
+            </ul>
+          </div>
+          <div class="profblock">
+            <div class="profblock__head"><div><div class="profblock__title">Post fra det offentlige</div><div class="profblock__sub">Dine kontaktoplysninger</div></div><span class="profblock__ic">✉️</span></div>
+            <ul class="rowlist rowlist--flat">
+              <li class="row" data-noop><span>Kontaktinformation</span><span class="chev">›</span></li>
+              <li class="row" data-noop><span>NemSMS</span><span class="chev">›</span></li>
+            </ul>
+          </div>
+
+          <h2 class="grouphead">Indstillinger</h2>
+          <ul class="rowlist">
+            <li class="row" data-noop><span class="row__ic">🔒</span><span class="row__t">Sikkerhed</span><span class="chev">›</span></li>
+            <li class="row" data-noop><span class="row__ic">🌐</span><span class="row__t">Sprog</span><span class="chev">›</span></li>
+            <li class="row" data-noop><span class="row__ic">📄</span><span class="row__t">Samtykker</span><span class="chev">›</span></li>
+            <li class="row" data-noop><span class="row__ic">❓</span><span class="row__t">Hjælp</span><span class="chev">›</span></li>
+            <li class="row" data-noop><span class="row__ic">ℹ️</span><span class="row__t">Om</span><span class="chev">›</span></li>
+          </ul>
+
+          <h2 class="grouphead">Andet</h2>
+          <ul class="rowlist"><li class="row" data-noop><span>Widget-vejledning</span><span class="chev">›</span></li></ul>
+
+          <button class="btn btn--dark btn--wide btn--mt" data-noop>Afmeld e-Boks</button>
+          <p class="version">Version 5.8.0 (1125) · Mockup</p>
+          <div class="scroll__pad"></div>
+        </div>
+      </section>
+
+      <!-- ===================== e-WALLET KORT DETALJE ===================== -->
+      <section class="screen screen--sheet" data-screen="walletcard">
+        <header class="nav nav--sheet">
+          <span class="nav__side"></span>
+          <h1 class="nav__title" id="wcTitle">e-Boks ID</h1>
+          <span class="nav__side nav__side--r"><button class="closebtn" data-tab="home" aria-label="Luk"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="11" fill="#2c2c2e"/><path fill="#8e8e93" d="m15.5 9.5-1-1L12 11l-2.5-2.5-1 1L11 12l-2.5 2.5 1 1L12 13l2.5 2.5 1-1L13 12z"/></svg></button></span>
+        </header>
+        <div class="scroll" id="walletCardBody"></div>
+      </section>
+
+      <!-- ===================== DEL DINE OPLYSNINGER ===================== -->
+      <section class="screen screen--sheet" data-screen="share">
+        <header class="nav nav--sheet">
+          <span class="nav__side"><button class="nav__back" data-action="back-wallet"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></button></span>
+          <h1 class="nav__title">Del dine oplysninger</h1>
+          <span class="nav__side nav__side--r"></span>
+        </header>
+        <div class="scroll" id="shareBody"></div>
+      </section>
+
+      <!-- ===================== QR-KODE ===================== -->
+      <section class="screen screen--sheet" data-screen="qr">
+        <header class="nav nav--sheet">
+          <span class="nav__side"><button class="nav__back" data-action="back-wallet"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></button></span>
+          <h1 class="nav__title">QR-kode</h1>
+          <span class="nav__side nav__side--r"></span>
+        </header>
+        <div class="scroll">
+          <p class="qrlead" id="qrLead">Vis denne QR-kode, når du skal bekræfte din identitet.</p>
+          <div class="qrwrap"><div id="qr" class="qr"></div><span class="qr__badge">Demo</span></div>
+          <p class="qrnote">QR-koden er kun til visning i dette mockup og kan ikke skannes.</p>
+          <div class="scroll__pad"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ===================== BUNDNAVIGATION ===================== -->
+    <nav class="tabbar" id="tabbar">
+      <button class="tab is-active" data-tab="home">
+        <svg viewBox="0 0 24 24" width="25" height="25"><path fill="currentColor" d="M12 3 3 10.2V21h6v-6h6v6h6V10.2L12 3Z"/></svg><span>Hjem</span>
+      </button>
+      <button class="tab" data-tab="mail">
+        <svg viewBox="0 0 24 24" width="25" height="25"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 6h18v12H3zM3.5 7l8.5 6 8.5-6"/></svg><span>Post</span>
+      </button>
+      <button class="tab" data-tab="senders">
+        <svg viewBox="0 0 24 24" width="25" height="25"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path stroke="currentColor" stroke-width="1.7" d="M12 8v8M8 12h8"/></svg><span>Afsendere</span>
+      </button>
+      <button class="tab" data-tab="plus">
+        <svg viewBox="0 0 24 24" width="25" height="25"><rect x="3.5" y="4.5" width="17" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path stroke="currentColor" stroke-width="1.7" d="M9 20h6"/></svg><span>Plus</span>
+      </button>
+      <button class="tab" data-tab="profile">
+        <svg viewBox="0 0 24 24" width="25" height="25"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" d="M4.5 20c.8-4 4-6 7.5-6s6.7 2 7.5 6"/></svg><span>Profil</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="js/qr.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(()=>{}));
+    }
+  </script>
+</body>
+</html>

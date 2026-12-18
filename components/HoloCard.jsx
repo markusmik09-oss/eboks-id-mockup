@@ -19,9 +19,9 @@ export default function HoloCard({ variant = 'id', big = false, onClick, childre
       // let 3D-hældning
       el.style.setProperty('--rx', (t.y * -4).toFixed(2) + 'deg');
       el.style.setProperty('--ry', (t.x * 5).toFixed(2) + 'deg');
-      // skærets styrke afhænger lidt af vinklen
+      // skæret er usynligt i hvile og vokser KUN med vippet
       const d = Math.min(1, Math.hypot(t.x, t.y));
-      el.style.setProperty('--holo-op', (0.18 + d * 0.24).toFixed(2));
+      el.style.setProperty('--holo-op', (d * 0.6).toFixed(2));
     });
     return unsub;
   }, []);

@@ -2,8 +2,11 @@
 import { useEffect, useState } from 'react';
 import { MAIL, CATEGORIES, PLUS, DESC, SHARENOTE, USER, AGE } from '@/lib/data';
 import HoloCard from '@/components/HoloCard';
-import FaceIDGate from '@/components/FaceIDGate';
+import Welcome from '@/components/Welcome';
+import FaceScan from '@/components/FaceScan';
 import DecorativeQR from '@/components/DecorativeQR';
+import { requestTiltPermission } from '@/lib/tilt';
+import { tryFaceID } from '@/lib/webauthn';
 
 const SHEETS = ['message', 'walletcard', 'share', 'qr'];
 
@@ -35,7 +38,7 @@ const Person = () => <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 
 const Chev = () => <span className="chev">›</span>;
 
 export default function EBoksApp() {
-  const [authed, setAuthed] = useState(false);
+  const [stage, setStage] = useState('welcome'); // welcome | scanning | done | app
   const [screen, setScreen] = useState('home');
   const [mailRead, setMailRead] = useState({});
   const [openId, setOpenId] = useState(null);
@@ -46,9 +49,21 @@ export default function EBoksApp() {
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/service-worker.js').catch(() => {});
     }
-    // #open springer Face ID-login over (praktisk ved fremvisning)
-    if (window.location.hash === '#open') setAuthed(true);
+    // #open springer login over; #id / #age åbner kort-detaljen (praktisk ved fremvisning)
+    const h = window.location.hash;
+    if (h === '#open') setStage('app');
+    if (h === '#id' || h === '#age') { setStage('app'); setWalletKind(h.slice(1)); setScreen('walletcard'); }
   }, []);
+
+  // Login: udløser telefonens rigtige Face ID (WebAuthn) i bruger-gestussen,
+  // viser derefter en kort scanner-animation og går ind i appen.
+  async function login() {
+    await requestTiltPermission();
+    const ok = await tryFaceID();
+    setStage('scanning');
+    setTimeout(() => setStage('done'), ok ? 450 : 1700);
+    setTimeout(() => setStage('app'), ok ? 1050 : 2300);
+  }
 
   // QR-koden skifter mønster hurtigt (som en sikkerhedskode) mens QR-skærmen er åben
   useEffect(() => {
@@ -81,7 +96,8 @@ export default function EBoksApp() {
       {/* Diskret mockup-mærke i hjørnet */}
       <div className="mockup-badge" title="Mockup · skoleprojekt">MOCKUP</div>
 
-      {!authed && <FaceIDGate onDone={() => setAuthed(true)} />}
+      {stage === 'welcome' && <Welcome onLogin={login} />}
+      {(stage === 'scanning' || stage === 'done') && <FaceScan done={stage === 'done'} />}
 
       <div className="viewport">
         {/* HJEM */}
@@ -97,7 +113,7 @@ export default function EBoksApp() {
           </header>
           <div className="scroll">
             <div className="sec__head"><h2 className="sec__title">Din seneste post</h2><button className="link" onClick={() => go('mail')}>Vis alle</button></div>
-            <ul className="minilist">{MAIL.slice(0, 4).map((m) => <MailRow key={m.id} m={{ ...m, unread: m.unread && !mailRead[m.id] }} onOpen={openMail} />)}</ul>
+            <ul className="minilist panel">{MAIL.slice(0, 4).map((m) => <MailRow key={m.id} m={{ ...m, unread: m.unread && !mailRead[m.id] }} onOpen={openMail} />)}</ul>
 
             <div className="sec__head"><h2 className="sec__title">Din e-Wallet</h2>
               <button className="link link--ic" onClick={() => openWallet('id')}>
@@ -115,8 +131,16 @@ export default function EBoksApp() {
             </div>
 
             <div className="sec__head"><h2 className="sec__title">Dit Plus</h2></div>
-            <div className="plusrow" onClick={() => go('plus')}><span>Øvrige services</span><Chev /></div>
-            <div className="anbefcard" onClick={() => go('plus')}><span className="roundlogo roundlogo--e">e</span><div className="anbefcard__t"><strong>e-Boks anbefaler</strong></div></div>
+            <div className="ditplus panel">
+              <div className="plusrow" onClick={() => go('plus')}><span>Øvrige services</span><Chev /></div>
+              <div className="ditplus__divider" />
+              <div className="ditplus__apps">
+                <button className="appicon" onClick={() => go('plus')}>
+                  <span className="appicon__tile">e</span>
+                  <span className="appicon__label">e-Boks anbef…</span>
+                </button>
+              </div>
+            </div>
 
             <div className="moreblock">
               <p className="moreblock__title">Betjen dig nemt med e-Boks Plus</p>
@@ -236,8 +260,8 @@ export default function EBoksApp() {
           </header>
           <div className="scroll">
             <div className="wcdetail">
-              <HoloCard variant={isAge ? 'age' : 'id'} big onClick={() => go('share')}>
-                <div className="bigcard__top"><span className="ewallet__logo" style={{ fontSize: 16 }}><span className="ewallet__box" style={{ width: 20, height: 20, fontSize: 14 }}>e</span>Boks</span></div>
+              <HoloCard variant={isAge ? 'age' : 'id'} big className="wcbig" onClick={() => go('share')}>
+                <div className="bigcard__top"><span className="ewallet__logo" style={{ fontSize: 17 }}><span className="ewallet__box" style={{ width: 22, height: 22, fontSize: 15 }}>e</span>Boks</span></div>
                 <div className="bigcard__kind">{isAge ? 'ALDERSBEVIS' : 'E-BOKS ID'}</div>
                 <div className="bigcard__body"><span className="bigcard__photo"><Person /></span>
                   <div><div className="bigcard__name">{USER}</div><div className="bigcard__sub">{isAge ? 'Aldersbevis' : 'e-Boks ID'}</div></div>
@@ -248,7 +272,7 @@ export default function EBoksApp() {
                 <div className="wcrow"><div>Tilføj pasfoto<div className="wcrow__sub">Gør dit bevis klar til personlig fremvisning</div></div><Chev /></div>
                 <div className="wcrow" onClick={() => go('qr')}><div>Vis QR-kode<div className="wcrow__sub">Del dine oplysninger</div></div><Chev /></div>
               </div>
-              <button className="wcremove">Fjern bevis</button>
+              <div className="wcremovecard"><button className="wcremove">Fjern bevis</button></div>
               <p className="wcdesc">{DESC[walletKind]}</p>
               <div className="scroll__pad" />
             </div>

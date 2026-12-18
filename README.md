@@ -8,13 +8,15 @@ Lavet som skoleprojekt i informatik. Ikke tilknyttet e-Boks A/S.
 > oplysninger er opdigtet demo-data; der er intet rigtigt login, og intet sendes nogen steder.
 
 ## Funktioner
-- **Ægte Face ID via WebAuthn:** ved opstart forsøger appen telefonens rigtige biometri gennem
-  Web Authentication API (`navigator.credentials`). Lykkes det, logges der ind. Kan det ikke
-  (ikke understøttet, afvist, eller browseren kræver et tryk), falder den tilbage til en
-  scanner-animation (`components/FaceIDGate.jsx`). Intet biometrisk data forlader enheden.
-- **Holografisk skær på ID-kortene:** e-Boks ID og Aldersbevis har en iriserende regnbue-effekt, der reagerer
-  smooth på telefonens vinkel via gyroskop (`DeviceOrientationEvent`) — og på musen på desktop
-  (`lib/tilt.js` + `components/HoloCard.jsx`).
+- **Velkomst-/login-skærm:** som i den rigtige app — "eBoks.dk"-logo øverst, profilkort med
+  "Tobias Bendix" og sidepunkter (`components/Welcome.jsx`). Et tryk logger ind.
+- **Ægte Face ID via WebAuthn:** login-trykket udløser telefonens rigtige biometri gennem
+  Web Authentication API (`lib/webauthn.js`). Lykkes det, logges der ind. Kan det ikke
+  (ikke understøttet eller afvist), vises en scanner-animation (`components/FaceScan.jsx`).
+  Intet biometrisk data forlader enheden.
+- **Holografisk skær på ID-kortene (KUN gyroskop):** skæret på e-Boks ID og Aldersbevis bevæger sig
+  udelukkende når telefonen fysisk vippes (`DeviceOrientationEvent`). Ingen idle-animation og ingen
+  mus-fallback — i hvile er skæret usynligt (`lib/tilt.js` + `components/HoloCard.jsx`).
 - **Dynamisk QR-kode:** QR-koden skifter mønster ca. hvert 1,2 sek. som en sikkerhedskode. Den er
   dekorativ og kan ikke skannes til noget rigtigt.
 - **Rigtige afsender-logoer:** Niels Brock, Styrelsen for Samfundssikkerhed og Coop er udklippet fra
