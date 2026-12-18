@@ -80,17 +80,7 @@ export default function EBoksApp() {
 
   return (
     <div className={'app' + (sheetOpen ? ' sheet-open' : '')}>
-      {/* Faux statuslinje */}
-      <div className="statusbar">
-        <span className="statusbar__time">20.07</span>
-        <span className="statusbar__right">
-          <svg className="sb-ic" viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="7" width="3" height="5" rx="1" /><rect x="5" y="4.5" width="3" height="7.5" rx="1" /><rect x="10" y="2" width="3" height="10" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
-          <svg className="sb-ic" viewBox="0 0 18 13" width="17" height="12"><path d="M9 2.5c2.6 0 5 1 6.8 2.7l1.4-1.5A11.4 11.4 0 0 0 9 .3 11.4 11.4 0 0 0 .8 3.7l1.4 1.5A9.4 9.4 0 0 1 9 2.5Zm0 4c1.5 0 2.9.6 3.9 1.6l1.4-1.5A7.4 7.4 0 0 0 9 4.3a7.4 7.4 0 0 0-5.3 2.3l1.4 1.5A5.4 5.4 0 0 1 9 6.5Zm0 4c.7 0 1.4.3 1.9.8L9 13l1.9-1.7A3.4 3.4 0 0 0 9 10.5Z" /></svg>
-          <span className="sb-batt"><span className="sb-batt__fill" /></span>
-        </span>
-      </div>
-
-      {/* Diskret mockup-mærke i hjørnet */}
+      {/* Diskret mockup-mærke i hjørnet (telefonens egen statusbar bruges) */}
       <div className="mockup-badge" title="Mockup · skoleprojekt">MOCKUP</div>
 
       {stage === 'welcome' && <Welcome onLogin={login} />}
