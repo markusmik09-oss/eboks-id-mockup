@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import { MAIL, CATEGORIES, PLUS, DESC, SHARENOTE, USER, AGE } from '@/lib/data';
 import HoloCard from '@/components/HoloCard';
 import Welcome from '@/components/Welcome';
-import FaceScan from '@/components/FaceScan';
 import DecorativeQR from '@/components/DecorativeQR';
 import { requestTiltPermission } from '@/lib/tilt';
 import { tryFaceID } from '@/lib/webauthn';
@@ -55,14 +54,12 @@ export default function EBoksApp() {
     if (h === '#id' || h === '#age') { setStage('app'); setWalletKind(h.slice(1)); setScreen('walletcard'); }
   }, []);
 
-  // Login: udløser telefonens rigtige Face ID (WebAuthn) i bruger-gestussen,
-  // viser derefter en kort scanner-animation og går ind i appen.
+  // Login: sort skærm, telefonens rigtige Face ID (WebAuthn) kører, derefter Hjem.
   async function login() {
+    setStage('auth');               // helt sort skærm mens Face ID kører
     await requestTiltPermission();
-    const ok = await tryFaceID();
-    setStage('scanning');
-    setTimeout(() => setStage('done'), ok ? 450 : 1700);
-    setTimeout(() => setStage('app'), ok ? 1050 : 2300);
+    await tryFaceID();              // telefonens rigtige Face ID (WebAuthn)
+    setStage('app');                // automatisk videre til Hjem
   }
 
   // QR-koden skifter mønster hurtigt (som en sikkerhedskode) mens QR-skærmen er åben
@@ -97,7 +94,7 @@ export default function EBoksApp() {
       <div className="mockup-badge" title="Mockup · skoleprojekt">MOCKUP</div>
 
       {stage === 'welcome' && <Welcome onLogin={login} />}
-      {(stage === 'scanning' || stage === 'done') && <FaceScan done={stage === 'done'} />}
+      {stage === 'auth' && <div className="authblack" aria-label="Face ID" />}
 
       <div className="viewport">
         {/* HJEM */}

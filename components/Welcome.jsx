@@ -10,7 +10,7 @@ export default function Welcome({ onLogin }) {
 
   return (
     <div className="welcome">
-      <div className="welcome__logo"><span className="logo__box">e</span><span>Boks.dk</span></div>
+      <img className="welcome__logo" src="/logos/eboks-wordmark.png" alt="e-Boks.dk" />
 
       <div className="welcome__center">
         <button className="profilecard" onClick={go} aria-label="Log ind som Tobias Bendix">

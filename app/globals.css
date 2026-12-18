@@ -4,7 +4,7 @@
   --bg:#000;--surface:#1c1c1e;--surface-2:#2c2c2e;--surface-3:#3a3a3c;
   --line:rgba(255,255,255,.08);--text:#fff;--text-2:#8e8e93;--text-3:#636366;
   --red:#e2231a;--accent:#e53935;
-  --id-a:#9a1b1b;--id-b:#d32f2f;--age-a:#3f5561;--age-b:#5f7682;
+  --id-a:#6f1820;--id-b:#9a2028;--age-a:#16263c;--age-b:#294866;
   --statusbar-h:44px;--nav-h:50px;--maxw:430px;
   font-synthesis:none;
 }
@@ -91,14 +91,14 @@ button{font-family:inherit;}
 .mailitem.is-read .mailitem__sender{font-weight:500;}
 
 /* e-Wallet kort */
-.wallet2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.ewallet{position:relative;aspect-ratio:1.5/1;border:0;border-radius:14px;cursor:pointer;color:#fff;text-align:left;padding:14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 16px rgba(0,0,0,.45);}
+.wallet2{display:flex;gap:14px;}
+.ewallet{position:relative;flex:0 0 31.5%;aspect-ratio:1.6/1;border:0;border-radius:12px;cursor:pointer;color:#fff;text-align:left;padding:11px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 5px 14px rgba(0,0,0,.45);}
 .ewallet--id{background:linear-gradient(135deg,var(--id-a),var(--id-b));}
 .ewallet--age{background:linear-gradient(140deg,var(--age-a),var(--age-b));}
-.ewallet__logo{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:800;position:relative;z-index:2;}
-.ewallet__box{background:#fff;color:var(--id-b);width:17px;height:17px;border-radius:4px;display:inline-grid;place-items:center;font-size:12px;}
+.ewallet__logo{display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:800;position:relative;z-index:2;}
+.ewallet__box{background:#fff;color:var(--id-b);width:13px;height:13px;border-radius:3px;display:inline-grid;place-items:center;font-size:9px;}
 .ewallet--age .ewallet__box{color:var(--age-b);}
-.ewallet__name{font-size:14px;font-weight:700;position:relative;z-index:2;width:100%;text-align:center;align-self:center;}
+.ewallet__name{font-size:10.5px;font-weight:700;position:relative;z-index:2;width:100%;text-align:center;align-self:center;}
 
 .plusrow{background:var(--surface);border-radius:13px;padding:15px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:16px;margin-bottom:10px;}
 .anbefcard{background:var(--surface);border-radius:13px;padding:13px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;}
@@ -271,8 +271,7 @@ button{font-family:inherit;}
 
 /* ---------- Velkomst / login ---------- */
 .welcome{position:absolute;inset:0;z-index:80;background:#000;display:flex;flex-direction:column;}
-.welcome__logo{display:flex;align-items:center;gap:6px;font-size:26px;font-weight:800;color:#fff;padding:62px 0 0 26px;}
-.welcome__logo .logo__box{width:34px;height:34px;font-size:24px;border-radius:9px;}
+.welcome__logo{height:32px;width:auto;display:block;margin:62px 0 0 24px;}
 .welcome__center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-bottom:40px;}
 .profilecard{position:relative;width:262px;background:var(--surface);border:0;border-radius:16px;padding:28px 18px 20px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;}
 .profilecard__close{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:#2c2c2e;display:grid;place-items:center;}
@@ -295,11 +294,14 @@ button{font-family:inherit;}
 
 /* ---------- Stor ID-kort-detalje (næsten sort, skær kun ved vip) ---------- */
 .wcbig.bigcard{aspect-ratio:1.05/1;min-height:0;width:100%;padding:20px;border-radius:18px;}
-.wcbig.bigcard--id{background:linear-gradient(145deg,#111013,#1a0b0c);}
-.wcbig.bigcard--age{background:linear-gradient(145deg,#101114,#0e1316);}
+.wcbig.bigcard--id{background:linear-gradient(145deg,#16090b,#2a0e11);}
+.wcbig.bigcard--age{background:linear-gradient(150deg,#0b1320,#16243c);}
 .wcbig .bigcard__top,.wcbig .bigcard__kind,.wcbig .bigcard__body{opacity:.55;}
 .wcbig .bigcard__photo{width:70px;height:86px;}
 .wcbig .bigcard__age{font-size:46px;}
 .wcremovecard{background:var(--surface);border-radius:13px;overflow:hidden;margin-top:14px;}
 .wcremovecard .wcremove{padding:16px 14px;margin:0;}
 .wcrows{margin-top:16px;}
+
+/* Face ID: helt sort skærm mens den rigtige biometri kører */
+.authblack{position:absolute;inset:0;z-index:100;background:#000;}
