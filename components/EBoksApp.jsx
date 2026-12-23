@@ -79,7 +79,7 @@ export default function EBoksApp() {
   const isAge = walletKind === 'age';
 
   return (
-    <div className={'app' + (sheetOpen ? ' sheet-open' : '')}>
+    
       {/* Diskret mockup-mærke i hjørnet (telefonens egen statusbar bruges) */}
     
 
