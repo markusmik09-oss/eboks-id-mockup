@@ -80,10 +80,10 @@ export default function EBoksApp() {
 
   return (
   <>
-  {stage === 'welcome' && <Welcome onLogin={login} />}
-  {stage === 'auth' && <div className="authblack" aria-label="Face ID" />}
+    {stage === 'welcome' && <Welcome onLogin={login} />}
+    {stage === 'auth' && <div className="authblack" aria-label="Face ID" />}
 
-  <div className="viewport">  
+    <div className="viewport">
       
         {/* HJEM */}
         <section className={'screen' + (screen === 'home' ? ' is-active' : '')}>
@@ -301,5 +301,6 @@ export default function EBoksApp() {
         ))}
       </nav>
     </div>
+    </>
   );
 }
