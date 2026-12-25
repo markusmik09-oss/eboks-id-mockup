@@ -80,13 +80,7 @@ export default function EBoksApp() {
 
   return (
     
-      {/* Diskret mockup-mærke i hjørnet (telefonens egen statusbar bruges) */}
-    
-
-      {stage === 'welcome' && <Welcome onLogin={login} />}
-      {stage === 'auth' && <div className="authblack" aria-label="Face ID" />}
-
-      <div className="viewport">
+      
         {/* HJEM */}
         <section className={'screen' + (screen === 'home' ? ' is-active' : '')}>
           <header className="nav">
