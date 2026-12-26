@@ -79,7 +79,7 @@ export default function EBoksApp() {
   const isAge = walletKind === 'age';
 
   return (
-  <>
+    <div>
     {stage === 'welcome' && <Welcome onLogin={login} />}
     {stage === 'auth' && <div className="authblack" aria-label="Face ID" />}
 
@@ -300,6 +300,6 @@ export default function EBoksApp() {
           </button>
         ))}
       </nav>
-    </>
+        </div>
   );
 }
